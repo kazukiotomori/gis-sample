@@ -1,0 +1,136 @@
+:root {
+  --bar: #1a365d;
+  --bar-2: #2c5282;
+  --accent: #3182ce;
+  --panel-bg: #f7fafc;
+  --line: #e2e8f0;
+  --text: #1a202c;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  color: var(--text);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---- 上部バー（モード切替） ---- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--bar);
+  color: #fff;
+  flex: 0 0 auto;
+}
+.brand { font-weight: 700; font-size: 1.05rem; }
+.modes { display: flex; gap: 0.5rem; margin-left: auto; }
+.mode-btn {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.15s, color 0.15s;
+}
+.mode-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.mode-btn.active { background: #fff; color: var(--bar); font-weight: 700; }
+
+/* ---- 本体レイアウト ---- */
+.layout { flex: 1 1 auto; display: flex; min-height: 0; }
+#map { flex: 1 1 auto; height: 100%; }
+.panel {
+  flex: 0 0 340px;
+  max-width: 340px;
+  overflow-y: auto;
+  padding: 1rem 1.1rem;
+  background: var(--panel-bg);
+  border-left: 1px solid var(--line);
+}
+.panel h2 { font-size: 1.1rem; margin: 0 0 0.6rem; }
+.panel p { font-size: 0.9rem; line-height: 1.6; }
+.panel ul { font-size: 0.88rem; line-height: 1.6; padding-left: 1.1rem; }
+.hint {
+  background: #ebf8ff;
+  border-left: 4px solid var(--accent);
+  padding: 0.5rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.85rem !important;
+}
+
+/* ---- コントロール（スライダー） ---- */
+.ctl { display: block; margin: 0.9rem 0 0.3rem; font-size: 0.9rem; }
+.ctl input[type="range"] { width: 100%; margin-top: 0.3rem; accent-color: var(--accent); }
+
+/* ---- 情報ボックス・凡例 ---- */
+.info-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.6rem 0.7rem;
+  font-size: 0.9rem;
+  min-height: 3.2rem;
+}
+.info-box ul { margin: 0.3rem 0 0; }
+.tag {
+  background: #c53030; color: #fff; border-radius: 4px;
+  padding: 0 0.35rem; font-size: 0.75rem;
+}
+.legend { margin-top: 0.9rem; font-size: 0.85rem; line-height: 1.9; }
+.legend-row { display: flex; align-items: center; gap: 0.4rem; }
+.legend i { width: 18px; height: 12px; display: inline-block; border: 1px solid #999; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: middle; }
+
+/* ---- フッター ---- */
+.foot {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  color: #4a5568;
+  padding: 0.35rem 1rem;
+  background: #edf2f7;
+  border-top: 1px solid var(--line);
+}
+.foot a { color: var(--bar-2); }
+
+/* ---- 絵文字マーカー ---- */
+.emoji-marker {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; text-align: center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+.emoji-marker.note { font-size: 20px; }
+
+/* ---- ポップアップ内 ---- */
+.popup { font-size: 0.9rem; max-width: 220px; }
+.popup b { display: block; margin-bottom: 0.2rem; }
+.popup p { margin: 0.2rem 0; }
+.popup textarea { width: 100%; margin: 0.3rem 0; font-family: inherit; }
+.popup button {
+  background: var(--accent); color: #fff; border: 0;
+  padding: 0.3rem 0.7rem; border-radius: 4px; cursor: pointer;
+}
+
+/* ---- スマホ・タブレット対応 ---- */
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  .panel {
+    flex: 0 0 auto; max-width: none; width: 100%;
+    border-left: 0; border-top: 1px solid var(--line);
+    max-height: 42vh;
+  }
+  #map { min-height: 45vh; }
+  .brand { font-size: 0.95rem; }
+  .mode-btn { padding: 0.4rem 0.7rem; font-size: 0.85rem; }
+}
