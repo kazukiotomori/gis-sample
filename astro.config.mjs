@@ -5,6 +5,6 @@ import { defineConfig } from 'astro/config';
 //   下の site / base を自分のアカウント・リポジトリ名に合わせて書き換えてください。
 // ※ ユーザーサイト（<ユーザー名>.github.io リポジトリ）で公開する場合は base を '/' にします。
 export default defineConfig({
-  site: 'https://your-name.github.io',
-  base: '/gis',
+  site: 'https://kazukiotomori.github.io',
+  base: '/gis-sample',
 });
